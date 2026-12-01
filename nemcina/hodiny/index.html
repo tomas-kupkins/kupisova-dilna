@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Němčina XP – Wie spät ist es?</title>
+<style>
+:root{
+  --bg:#07111f;--panel:#0d1b2d;--panel2:#12243a;--text:#f6f8ff;--muted:#a9b8cc;
+  --green:#6ee7b7;--blue:#60a5fa;--yellow:#fbbf24;--red:#fb7185;--purple:#c084fc;
+  --line:rgba(255,255,255,.10);--shadow:0 20px 55px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+background:
+radial-gradient(circle at 10% 0%,rgba(96,165,250,.20),transparent 34rem),
+radial-gradient(circle at 92% 3%,rgba(110,231,183,.13),transparent 30rem),var(--bg);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:18px}
+.top{position:sticky;top:0;z-index:20;margin:-18px -18px 18px;padding:13px 18px;background:rgba(7,17,31,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.toprow{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950}.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--green));color:#061522;font-weight:1000}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill,.badge{border:1px solid var(--line);background:rgba(255,255,255,.055);padding:7px 10px;border-radius:999px;font-size:13px;font-weight:850}.pill b{color:var(--green)}
+.hero{padding:26px;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);background:linear-gradient(135deg,rgba(96,165,250,.13),rgba(110,231,183,.07));display:grid;grid-template-columns:1.45fr .8fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.03;margin:0 0 12px}.hero p{color:var(--muted);font-size:17px;line-height:1.55;margin:0}
+.kicker{text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-size:12px;font-weight:950}
+.btn{border:0;border-radius:14px;padding:11px 15px;font-weight:950;background:linear-gradient(135deg,var(--green),#22c55e);color:#062114}
+.btn.secondary{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line)}.btn.blue{background:linear-gradient(135deg,var(--blue),#818cf8);color:#081226}.btn.warn{background:linear-gradient(135deg,#fde047,var(--yellow));color:#271b00}.btn.bad{background:linear-gradient(135deg,#fb7185,#f43f5e);color:#2a0710}.btn:disabled{opacity:.45;cursor:not-allowed}
+.cta,.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.progress{height:11px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden;border:1px solid var(--line)}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .35s ease}
+.clockbox{min-height:210px;border-radius:22px;border:1px solid var(--line);background:rgba(0,0,0,.16);display:grid;place-items:center;padding:16px}
+.clock{width:170px;height:170px;border:9px solid rgba(255,255,255,.8);border-radius:50%;position:relative;background:radial-gradient(circle,#fff 0 4px,transparent 5px)}
+.clock:before,.clock:after{content:"";position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px}
+.clock:before{width:6px;height:48px;background:var(--text);transform:translateX(-50%) rotate(45deg)}
+.clock:after{width:4px;height:66px;background:var(--yellow);transform:translateX(-50%) rotate(180deg)}
+.clock .n{position:absolute;font-weight:900;color:#061522;background:#fff;border-radius:999px;width:28px;height:28px;display:grid;place-items:center;font-size:12px}
+.clock .n12{top:5px;left:71px}.clock .n3{right:5px;top:71px}.clock .n6{bottom:5px;left:71px}.clock .n9{left:5px;top:71px}
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}.nav button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:12px 8px;border-radius:14px;font-weight:850}.nav button.active{background:linear-gradient(135deg,rgba(96,165,250,.28),rgba(110,231,183,.18));border-color:rgba(110,231,183,.45)}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 26px rgba(0,0,0,.12)}.card h2,.card h3{margin-top:0}
+.rule{font-size:clamp(24px,3vw,34px);font-weight:1000;line-height:1.35}.green{color:var(--green)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}
+.example{font-size:18px;padding:13px 14px;border-radius:14px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.22);line-height:1.5;margin:9px 0}
+.callout{border-left:4px solid var(--yellow);padding:12px 14px;background:rgba(251,191,36,.08);border-radius:10px;margin:12px 0}
+.timegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.timeitem{padding:13px;border-radius:14px;border:1px solid var(--line);background:#102037}.timeitem b{font-size:20px}.timeitem span{display:block;color:var(--muted);margin-top:4px}
+.quizbox{max-width:800px;margin:auto}.question{font-size:clamp(26px,4vw,40px);font-weight:1000;line-height:1.18;margin:16px 0 18px}.answers{display:grid;gap:10px}.answer-btn{padding:14px 16px;text-align:left;border-radius:14px;border:1px solid var(--line);background:#102037;color:var(--text);font-weight:850}.answer-btn.correct{background:rgba(52,211,153,.16);border-color:#34d399}.answer-btn.wrong{background:rgba(251,113,133,.12);border-color:var(--red)}
+.feedback{min-height:50px;margin-top:12px;font-weight:850}.xp-pop{color:var(--green);font-weight:1000}
+.flash-wrap{display:grid;grid-template-columns:250px 1fr;gap:16px}.filters{display:flex;flex-direction:column;gap:10px}
+select,input{border:1px solid var(--line);background:#0b1728;color:var(--text);padding:11px 12px;border-radius:12px;outline:none}
+.flashcard{min-height:360px;display:grid;place-items:center;text-align:center;border-radius:26px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,#132640,#0d1a2b);position:relative;padding:26px;user-select:none}.flashcard .front{font-size:clamp(34px,6vw,58px);font-weight:1000}.flashcard .back{display:none;margin-top:18px}.flashcard.flipped .back{display:block}.flashcard.flipped .front{font-size:22px;color:var(--muted)}.flashcard .hint{position:absolute;bottom:14px;color:var(--muted);font-size:12px}
+.test-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.result{font-size:46px;font-weight:1000}
+.toast{position:fixed;right:18px;bottom:18px;background:#0d1b2d;border:1px solid var(--line);padding:12px 16px;border-radius:14px;box-shadow:var(--shadow);display:none;z-index:99}
+.confetti{position:fixed;top:-12px;width:8px;height:12px;border-radius:2px;z-index:999;animation:fall 1.6s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(700deg);opacity:.9}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.nav{grid-template-columns:repeat(3,1fr)}.flash-wrap{grid-template-columns:1fr}.timegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.app{padding:11px}.top{margin:-11px -11px 12px;padding:10px 11px}.stats .pill:nth-child(n+4){display:none}.grid,.timegrid{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="toprow"><div class="brand"><div class="logo">DE</div><div>Deutsch XP <span style="color:var(--muted)">• Uhrzeit</span></div></div><div class="stats"><div class="pill">⚡ XP <b id="xpTop">0</b></div><div class="pill">🔥 série <b id="streakTop">0</b></div><div class="pill">🎯 úspěšnost <b id="accTop">–</b></div></div></div></div>
+
+<section class="hero">
+<div>
+<div class="kicker">Wie spät ist es?</div>
+<h1>Kolik je hodin? ⏰</h1>
+<p>Krátká lekce přesně podle učebnice: <b>nach</b>, <b>vor</b>, <b>halb</b>, <b>Viertel</b> a také přesný zápis s <b>Uhr</b>.</p>
+<div class="cta"><button class="btn" onclick="go('rules')">Začít pravidly →</button><button class="btn blue" onclick="go('cards')">🃏 Kartičky</button></div>
+<div style="margin-top:18px"><div style="font-size:13px;color:var(--muted)" id="rankText">Start</div><div class="progress" style="margin-top:7px"><div id="xpBar"></div></div></div>
+</div>
+<div class="clockbox"><div class="clock"><span class="n n12">12</span><span class="n n3">3</span><span class="n n6">6</span><span class="n n9">9</span></div></div>
+</section>
+
+<nav class="nav">
+<button data-view="rules" class="active">📘 Pravidla</button>
+<button data-view="overview">🕒 Přehled</button>
+<button data-view="cards">🃏 Kartičky</button>
+<button data-view="arena">🎯 Aréna</button>
+<button data-view="typed">⌨️ Psaný test</button>
+<button data-view="final">🏁 Test</button>
+</nav>
+
+<main>
+<section id="rules" class="view active">
+<div class="grid">
+<div class="card"><div class="kicker">1</div><h2 class="green">nach = po</h2><div class="rule">fünf <span class="green">nach</span> drei</div><p>3:05 = pět minut po třetí.</p><div class="example">Es ist fünf nach drei.</div></div>
+<div class="card"><div class="kicker">2</div><h2 class="blue">vor = před</h2><div class="rule">zehn <span class="blue">vor</span> sieben</div><p>6:50 = deset minut před sedmou.</p><div class="example">Es ist zehn vor sieben.</div></div>
+<div class="card"><div class="kicker">3</div><h2 class="yellow">halb = půl</h2><div class="rule"><span class="yellow">halb</span> fünf</div><p>4:30 = půl páté.</p><div class="example">Es ist halb fünf.</div></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h2>Viertel nach</h2><div class="rule">Viertel nach zwei</div><p>2:15 / 14:15</p></div>
+<div class="card"><h2>Viertel vor</h2><div class="rule">Viertel vor vier</div><p>3:45 / 15:45</p></div>
+<div class="card"><h2>Přesně s Uhr</h2><div class="rule">fünfzehn Uhr dreißig</div><p>15:30</p></div>
+</div>
+<div class="card" style="margin-top:14px">
+<div class="kicker">Nejdůležitější věc</div><h2>U „halb“ myslíme už na příští hodinu</h2>
+<div class="example"><b>3:30</b> = Es ist <b>halb vier</b>.</div>
+<div class="example"><b>4:30</b> = Es ist <b>halb fünf</b>.</div>
+<div class="callout"><b>Pomůcka:</b> v němčině je to stejné jako česky: „půl čtvrté“ = <b>halb vier</b>.</div>
+</div>
+</section>
+
+<section id="overview" class="view">
+<div class="card"><div class="kicker">Tahák</div><h2>Celý ciferník po 5 minutách</h2>
+<div class="timegrid">
+<div class="timeitem"><b>:05</b><span>fünf nach …</span></div>
+<div class="timeitem"><b>:10</b><span>zehn nach …</span></div>
+<div class="timeitem"><b>:15</b><span>Viertel nach …</span></div>
+<div class="timeitem"><b>:20</b><span>zehn vor halb …</span></div>
+<div class="timeitem"><b>:25</b><span>fünf vor halb …</span></div>
+<div class="timeitem"><b>:30</b><span>halb …</span></div>
+<div class="timeitem"><b>:35</b><span>fünf nach halb …</span></div>
+<div class="timeitem"><b>:40</b><span>zehn nach halb …</span></div>
+<div class="timeitem"><b>:45</b><span>Viertel vor …</span></div>
+<div class="timeitem"><b>:50</b><span>zehn vor …</span></div>
+<div class="timeitem"><b>:55</b><span>fünf vor …</span></div>
+<div class="timeitem"><b>:00</b><span>… Uhr</span></div>
+</div></div>
+<div class="card" style="margin-top:14px"><h2>Příklady přímo ve stylu učebnice</h2>
+<div class="example">2:15 → Es ist Viertel nach zwei. → Es ist zwei Uhr fünfzehn.</div>
+<div class="example">4:30 → Es ist halb fünf. → Es ist vier Uhr dreißig.</div>
+<div class="example">3:05 → Es ist fünf nach drei. → Es ist drei Uhr fünf.</div>
+<div class="example">6:50 → Es ist zehn vor sieben. → Es ist sechs Uhr fünfzig.</div>
+</div>
+</section>
+
+<section id="cards" class="view">
+<div class="flash-wrap">
+<div class="card filters"><h3>🃏 Kartičky</h3>
+<label>Směr<select id="cardDir"><option value="time-de">Čas → německy</option><option value="de-time">Německy → čas</option></select></label>
+<button class="btn blue" id="shuffleCards">🔀 Zamíchat</button><button class="btn secondary" id="speakCard">🔊 Přečíst</button><span class="badge">12 základních vzorů</span>
+<p style="font-size:13px;color:var(--muted)">Klikni na kartu nebo zmáčkni mezerník.</p></div>
+<div><div class="flashcard" id="flashcard"><div><div class="front" id="cardFront"></div><div class="back" id="cardBack"></div></div><div class="hint">Klikni / mezerník = otočit</div></div>
+<div class="actions" style="justify-content:center"><button class="btn secondary" id="nextCard">Další</button><button class="btn" id="knowCard">Umím +10 XP</button></div></div>
+</div>
+</section>
+
+<section id="arena" class="view">
+<div class="card quizbox"><div class="kicker">Rychlé procvičení</div><h2>Vyber správný čas</h2><div class="progress"><div id="arenaBar"></div></div><div class="question" id="arenaQuestion"></div><div class="answers" id="arenaAnswers"></div><div class="feedback" id="arenaFeedback"></div><div class="actions"><button class="btn blue" id="nextArena" disabled>Další →</button></div></div>
+</section>
+
+<section id="typed" class="view">
+<div class="card quizbox"><div class="kicker">Psaný test</div><h2>Čas → napiš německy</h2><p style="color:var(--muted)">Piš jen čas, například <b>halb vier</b>. Není nutné psát „Es ist“.</p>
+<button class="btn" id="startTyped">Spustit 10 otázek</button>
+<div id="typedArea" style="display:none"><div class="progress" style="margin:14px 0"><div id="typedBar"></div></div><div style="font-size:13px;color:var(--muted)" id="typedCounter"></div><div class="question" id="typedPrompt"></div><input id="typedInput" type="text" autocomplete="off" spellcheck="false" placeholder="Napiš německy…" style="width:100%;font-size:22px;padding:15px 16px"><div class="feedback" id="typedFeedback"></div><div class="actions"><button class="btn" id="checkTyped">Zkontrolovat ↵</button><button class="btn secondary" id="dontKnowTyped">Nevím</button><button class="btn blue" id="nextTyped" style="display:none">Další →</button></div></div><div id="typedResult" style="display:none"></div>
+</div>
+</section>
+
+<section id="final" class="view">
+<div class="card quizbox"><div class="kicker">Písemka nanečisto</div><h2>12 otázek</h2><p style="color:var(--muted)">Mix: poznávání času, nach/vor/halb a několik psaných odpovědí.</p>
+<button class="btn" id="startFinal">Spustit test</button>
+<div id="finalArea" style="display:none"><div class="progress" style="margin:14px 0"><div id="finalBar"></div></div><div style="font-size:13px;color:var(--muted)" id="finalCounter"></div><div class="question" id="finalQuestion"></div><div id="finalInputWrap"></div><div class="answers" id="finalAnswers"></div><div class="feedback" id="finalFeedback"></div><div class="actions"><button class="btn blue" id="nextFinal" disabled>Další →</button></div></div><div id="finalResult" style="display:none"></div></div>
+</section>
+</main>
+
+<div class="card" style="margin-top:20px"><a href="../" style="color:var(--blue);font-weight:850;text-decoration:none">← Zpět na témata němčiny</a><p style="font-size:13px;color:var(--muted)">Lekce vychází z nafocené stránky učebnice „Wie spät ist es?“ a používá stejné způsoby vyjadřování času.</p></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const cards=[
+ {time:"3:05",de:"fünf nach drei",formal:"drei Uhr fünf"},
+ {time:"3:10",de:"zehn nach drei",formal:"drei Uhr zehn"},
+ {time:"3:15",de:"Viertel nach drei",formal:"drei Uhr fünfzehn"},
+ {time:"3:20",de:"zehn vor halb vier",formal:"drei Uhr zwanzig"},
+ {time:"3:25",de:"fünf vor halb vier",formal:"drei Uhr fünfundzwanzig"},
+ {time:"3:30",de:"halb vier",formal:"drei Uhr dreißig"},
+ {time:"3:35",de:"fünf nach halb vier",formal:"drei Uhr fünfunddreißig"},
+ {time:"3:40",de:"zehn nach halb vier",formal:"drei Uhr vierzig"},
+ {time:"3:45",de:"Viertel vor vier",formal:"drei Uhr fünfundvierzig"},
+ {time:"3:50",de:"zehn vor vier",formal:"drei Uhr fünfzig"},
+ {time:"3:55",de:"fünf vor vier",formal:"drei Uhr fünfundfünfzig"},
+ {time:"4:00",de:"vier Uhr",formal:"vier Uhr"}
+];
+
+const sourceTimes=["15:30","7:10","8:05","10:25","11:00","11:50","13:55","16:35","19:15","21:45"];
+
+const nums={1:"eins",2:"zwei",3:"drei",4:"vier",5:"fünf",6:"sechs",7:"sieben",8:"acht",9:"neun",10:"zehn",11:"elf",12:"zwölf"};
+function h12(h){h=h%12;return h===0?12:h}
+function timeToGerman(t){
+ let [H,M]=t.split(":").map(Number),h=h12(H),next=h12(H+1);
+ if(M===0)return `${nums[h]} Uhr`;
+ if(M===5)return `fünf nach ${nums[h]}`;
+ if(M===10)return `zehn nach ${nums[h]}`;
+ if(M===15)return `Viertel nach ${nums[h]}`;
+ if(M===20)return `zehn vor halb ${nums[next]}`;
+ if(M===25)return `fünf vor halb ${nums[next]}`;
+ if(M===30)return `halb ${nums[next]}`;
+ if(M===35)return `fünf nach halb ${nums[next]}`;
+ if(M===40)return `zehn nach halb ${nums[next]}`;
+ if(M===45)return `Viertel vor ${nums[next]}`;
+ if(M===50)return `zehn vor ${nums[next]}`;
+ if(M===55)return `fünf vor ${nums[next]}`;
+ return "";
+}
+const practice=sourceTimes.map(t=>({time:t,de:timeToGerman(t)}));
+
+let state=JSON.parse(localStorage.getItem("uhrzeitXP")||"null")||{xp:0,streak:0,correct:0,total:0,known:[]};
+function save(){localStorage.setItem("uhrzeitXP",JSON.stringify(state));updateStats()}
+function addXP(n,msg=""){state.xp+=n;save();if(msg)toast(`+${n} XP • ${msg}`)}
+function record(ok){state.total++;if(ok){state.correct++;state.streak++}else state.streak=0;save()}
+function updateStats(){xpTop.textContent=state.xp;streakTop.textContent=state.streak;accTop.textContent=state.total?Math.round(state.correct/state.total*100)+"%":"–";xpBar.style.width=Math.min(100,state.xp/900*100)+"%";rankText.textContent=`${state.xp>=900?"Uhrzeit Master 🏆":state.xp>=600?"Zeit-Profi ⚡":state.xp>=300?"Halb-und-Viertel-Profi 🕒":"Start"} • ${state.xp}/900 XP`}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(window._t);window._t=setTimeout(()=>e.style.display="none",1800)}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}function sample(a){return a[Math.floor(Math.random()*a.length)]}
+function norm(s){return String(s||"").trim().toLowerCase().replace(/^es ist\s+/,"").replace(/[.!?]+$/,"").replace(/\s+/g," ")}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById(id).classList.add("active");window.scrollTo({top:document.querySelector(".nav").offsetTop-70,behavior:"smooth"});if(id==="arena")newArena()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.view));
+
+// Cards
+let deck=shuffle(cards),idx=0;
+function showCard(){const c=deck[idx%deck.length];flashcard.classList.remove("flipped");if(cardDir.value==="time-de"){cardFront.textContent=c.time;cardBack.innerHTML=`<div class="big">${esc(c.de)}</div><div class="example">${esc(c.formal)}</div>`}else{cardFront.textContent=c.de;cardBack.innerHTML=`<div class="big">${esc(c.time)}</div><div class="example">${esc(c.formal)}</div>`}}
+flashcard.onclick=()=>flashcard.classList.toggle("flipped");nextCard.onclick=()=>{idx=(idx+1)%deck.length;showCard()};shuffleCards.onclick=()=>{deck=shuffle(cards);idx=0;showCard()};cardDir.onchange=showCard;
+knowCard.onclick=()=>{const c=deck[idx%deck.length];if(!state.known.includes(c.time)){state.known.push(c.time);addXP(10,"kartička")}else toast("Tahle karta už XP dostala ✓");idx=(idx+1)%deck.length;showCard()};
+speakCard.onclick=()=>{const c=deck[idx%deck.length];if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.de);u.lang="de-DE";speechSynthesis.speak(u)}};
+document.addEventListener("keydown",e=>{if(cards.classList.contains("active")&&e.code==="Space"){e.preventDefault();flashcard.classList.toggle("flipped")}});
+
+// Arena
+let aq=null,alock=false,arun=0;
+function newArena(){aq=sample(practice);alock=false;arenaFeedback.innerHTML="";nextArena.disabled=true;arenaQuestion.textContent=`Kolik je hodin? ${aq.time}`;const wrong=shuffle(practice.filter(x=>x.time!==aq.time)).slice(0,3).map(x=>x.de);arenaAnswers.innerHTML="";shuffle([aq.de,...wrong]).forEach(o=>{const b=document.createElement("button");b.className="answer-btn";b.textContent=o;b.onclick=()=>gradeArena(b,o);arenaAnswers.appendChild(b)});arenaBar.style.width=((arun%10)/10*100)+"%"}
+function gradeArena(btn,val){if(alock)return;alock=true;const ok=val===aq.de;record(ok);[...arenaAnswers.children].forEach(b=>{if(b.textContent===aq.de)b.classList.add("correct")});if(!ok)btn.classList.add("wrong");if(ok){addXP(12,"správný čas");arenaFeedback.innerHTML=`✅ <span class="xp-pop">+12 XP</span>`}else arenaFeedback.innerHTML=`❌ Správně: <b>${esc(aq.de)}</b>`;arun++;nextArena.disabled=false}
+nextArena.onclick=newArena;
+
+// Typed
+let tq=[],tp=0,ts=0,tlock=false;
+function startTypedTest(){tq=shuffle(practice);tp=0;ts=0;typedResult.style.display="none";typedArea.style.display="block";startTyped.style.display="none";showTyped()}
+function showTyped(){const q=tq[tp];tlock=false;typedInput.value="";typedInput.disabled=false;typedFeedback.innerHTML="";checkTyped.style.display="inline-block";dontKnowTyped.style.display="inline-block";nextTyped.style.display="none";typedCounter.textContent=`Otázka ${tp+1} / ${tq.length}`;typedBar.style.width=(tp/tq.length*100)+"%";typedPrompt.textContent=q.time;setTimeout(()=>typedInput.focus(),20)}
+function gradeTyped(force=false){if(tlock)return;const q=tq[tp],x=norm(typedInput.value);if(!force&&!x){toast("Nejdřív napiš odpověď.");return}tlock=true;const ok=!force&&x===norm(q.de);record(ok);typedInput.disabled=true;checkTyped.style.display="none";dontKnowTyped.style.display="none";nextTyped.style.display="inline-block";if(ok){ts++;addXP(15,"psaný čas");typedFeedback.innerHTML=`✅ <span class="xp-pop">Správně! +15 XP</span>`}else typedFeedback.innerHTML=`❌ Správně: <b>${esc(q.de)}</b>`}
+function finishTyped(){typedArea.style.display="none";typedResult.style.display="block";startTyped.style.display="inline-block";startTyped.textContent="Spustit znovu";const pct=Math.round(ts/tq.length*100),bonus=pct>=90?70:pct>=70?35:15;addXP(bonus,"bonus");typedResult.innerHTML=`<div class="result">${ts}/${tq.length} • ${pct}%</div><h2>${pct>=90?"Výborně! Hodiny umíš.":pct>=70?"Dobré. Ještě jedno kolo a bude to.":"Projdi znovu přehled a kartičky."}</h2><p class="xp-pop">+${bonus} bonus XP</p>`}
+startTyped.onclick=startTypedTest;checkTyped.onclick=()=>gradeTyped(false);dontKnowTyped.onclick=()=>gradeTyped(true);nextTyped.onclick=()=>{tp++;if(tp<tq.length)showTyped();else finishTyped()};typedInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(tlock)nextTyped.click();else gradeTyped(false)}});
+
+// Final
+let fq=[],fp=0,fs=0,flock=false;
+function startFinalTest(){fq=shuffle([...practice.slice(0,6).map(x=>({type:"mc",...x})),...practice.slice(0,6).map(x=>({type:"typed",...x}))]);fp=0;fs=0;finalResult.style.display="none";finalArea.style.display="block";startFinal.style.display="none";showFinal()}
+function showFinal(){const q=fq[fp];flock=false;finalFeedback.innerHTML="";nextFinal.disabled=true;finalCounter.textContent=`Otázka ${fp+1} / ${fq.length}`;finalBar.style.width=(fp/fq.length*100)+"%";finalQuestion.textContent=`${q.time} → ?`;finalAnswers.innerHTML="";finalInputWrap.innerHTML="";if(q.type==="mc"){const wrong=shuffle(practice.filter(x=>x.de!==q.de)).slice(0,3).map(x=>x.de);shuffle([q.de,...wrong]).forEach(o=>{const b=document.createElement("button");b.className="answer-btn";b.textContent=o;b.onclick=()=>gradeFinalMC(b,o);finalAnswers.appendChild(b)})}else{finalInputWrap.innerHTML=`<input id="finalTypedInput" type="text" autocomplete="off" spellcheck="false" placeholder="Napiš německy…" style="width:100%;font-size:21px;padding:14px 16px"><div class="actions"><button class="btn" id="finalCheck">Zkontrolovat</button></div>`;setTimeout(()=>{const i=document.getElementById("finalTypedInput");document.getElementById("finalCheck").onclick=gradeFinalTyped;i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(flock)nextFinal.click();else gradeFinalTyped()}});i.focus()},20)}}
+function doneFinal(ok,q){record(ok);if(ok){fs++;addXP(18,"test");finalFeedback.innerHTML=`✅ <span class="xp-pop">+18 XP</span>`}else finalFeedback.innerHTML=`❌ Správně: <b>${esc(q.de)}</b>`;nextFinal.disabled=false}
+function gradeFinalMC(btn,val){if(flock)return;flock=true;const q=fq[fp],ok=val===q.de;[...finalAnswers.children].forEach(b=>{if(b.textContent===q.de)b.classList.add("correct")});if(!ok)btn.classList.add("wrong");doneFinal(ok,q)}
+function gradeFinalTyped(){if(flock)return;const q=fq[fp],i=document.getElementById("finalTypedInput");if(!i.value.trim()){toast("Napiš odpověď.");return}flock=true;i.disabled=true;document.getElementById("finalCheck").disabled=true;doneFinal(norm(i.value)===norm(q.de),q)}
+function finishFinal(){finalArea.style.display="none";finalResult.style.display="block";startFinal.style.display="inline-block";startFinal.textContent="Spustit nový test";const pct=Math.round(fs/fq.length*100),bonus=pct>=90?90:pct>=70?45:20;addXP(bonus,"bonus za test");finalResult.innerHTML=`<div class="result">${fs}/${fq.length} • ${pct}%</div><h2>${pct>=90?"Super. Připraveno na písemku.":pct>=70?"Dobré. Ještě krátce zopakovat.":"Ještě kartičky a přehled."}</h2><p class="xp-pop">+${bonus} bonus XP</p>`}
+startFinal.onclick=startFinalTest;nextFinal.onclick=()=>{fp++;if(fp<fq.length)showFinal();else finishFinal()};
+
+showCard();updateStats();
+</script>
+</body>
+</html>
